@@ -29,8 +29,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 .card {
-  width: 85%;
-  height: 85%;
+  width: 95%;
+  height: 95%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -45,8 +45,8 @@ h1.background-title {
 }
 textarea {
   flex: 1;
-  width: 80%;
-  max-width: 80%;
+  width: 95%;
+  max-width: 95%;
   padding: 22px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.25);
@@ -73,36 +73,43 @@ textarea {
   max-width: 80%;
   display: flex;
   justify-content: space-around;
-  margin: 30px;
+  margin: 3px;
 }
 .btn {
-  border: 2;
-  padding: 10px 16px;
+  border: 1px solid red;
+  padding: 10px 10px;
   border-radius: 10px;
-  font-weight: 600;
-  font-size: 25px;
+  font-weight: 300;
+  font-size: 1rem;
   cursor: pointer;
   background: linear-gradient(90deg, var(--accent), #4f46e5);
   color: white;
 }
+
+.btn:hover{
+  background: #0f1724;
+  opacity: 0.8;
+  
+}
 textarea {
   text-align: center;
+  margin: 25px;
 }
 
 textarea::placeholder {
   text-align: center;
 }
-/* כאשר רוחב המסך קטן מ־600px נעבור לפריסה אנכית של הכפתורים */
-@media (max-width: 600px) {
+/* כאשר רוחב המסך קטן מ־800px נעבור לפריסה אנכית של הכפתורים */
+@media (max-width: 800px) {
   .controls {
     width: 90%;            /* מרחיבים את האזור כדי שלא ילחץ מדי */
-    flex-direction: column; /* שמים את הכפתורים אחד מעל השני */
-    gap: 10px;              /* רווח בין הכפתורים */
+    /* flex-direction: column; שמים את הכפתורים אחד מעל השני */
+    gap: 1px;              /* רווח בין הכפתורים */
     align-items: center;    /* ממרכזים את הכפתורים */
   }
 
   .btn {
-    width: 100%;            /* הכפתור ימלא את כל השורה */
+    width: 20%;            /* הכפתור ימלא את כל השורה */
     text-align: center;     /* מרכז טקסט בכפתור */
   }
 }
