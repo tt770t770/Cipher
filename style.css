@@ -13,8 +13,6 @@ html,
 body {
   height: 100%;
   margin: 0;
-}
-body {
   background: radial-gradient(
       1200px 600px at 10% 10%,
       rgba(124, 58, 237, 0.12),
@@ -22,15 +20,22 @@ body {
     ),
     linear-gradient(180deg, var(--bg), #071020 80%);
   display: flex;
-  align-items: center;
-  justify-content: center;
+
+  
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: stretch;
+
+  /* align-items: center; */
+  /* justify-content: center; */
   color: #e6eef8;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
 .card {
-  width: 95%;
-  height: 95%;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -69,27 +74,36 @@ textarea {
   resize: none;
 }
 .controls {
-  width: 50%;
-  max-width: 80%;
+  width: 90%;
+  max-width: 600px;
+
+  /* max-width: 80%; */
   display: flex;
-  justify-content: space-around;
-  margin: 3px;
-}
-.btn {
-  border: 1px solid red;
-  padding: 10px 10px;
-  border-radius: 10px;
-  font-weight: 300;
-  font-size: 1rem;
-  cursor: pointer;
-  background: linear-gradient(90deg, var(--accent), #4f46e5);
-  color: white;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap; /* מאפשר לכפתורים לרדת שורה */
 }
 
-.btn:hover{
+.btn {
+  border: 1px solid red;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 300;
+  font-size: clamp(0.7rem, 2.5vw, 1.1rem); /* גודל טקסט רספונסיבי */
+  background: linear-gradient(90deg, var(--accent), #4f46e5);
+  color: white;
+  cursor: pointer;
+  white-space: nowrap; /* מונע ירידת שורה בתוך הכפתור */
+  overflow: hidden; /* מונע גלישת טקסט */
+  text-overflow: ellipsis;
+  width: fit-content; /* הכפתור מתאים עצמו לטקסט */
+  max-width: 100%; /* ולא חורג מגבולות המסך */
+  text-align: center;
+}
+
+.btn:hover {
   background: #0f1724;
   opacity: 0.8;
-  
 }
 textarea {
   text-align: center;
@@ -102,14 +116,15 @@ textarea::placeholder {
 /* כאשר רוחב המסך קטן מ־800px נעבור לפריסה אנכית של הכפתורים */
 @media (max-width: 800px) {
   .controls {
-    width: 90%;            /* מרחיבים את האזור כדי שלא ילחץ מדי */
-    /* flex-direction: column; שמים את הכפתורים אחד מעל השני */
-    gap: 1px;              /* רווח בין הכפתורים */
-    align-items: center;    /* ממרכזים את הכפתורים */
+    width: 90%;
+    gap: 6px;
+    align-items: center;
   }
 
   .btn {
-    width: 20%;            /* הכפתור ימלא את כל השורה */
-    text-align: center;     /* מרכז טקסט בכפתור */
+    min-width: 100px; /* לא קטן מדי */
+    max-width: 100%; /* לא גדול מדי */
+    font-size: clamp(0.6rem, 3vw, 1rem);
+    padding: 8px 12px; /* מרווח מותאם לנייד */
   }
 }
